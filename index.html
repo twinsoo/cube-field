@@ -161,20 +161,15 @@
     .core .cf-t { transform: rotateX(90deg)  translateZ(54.5px); }
     .core .cf-d { transform: rotateX(-90deg) translateZ(54.5px); }
 
-    /* тень: свет слева, поэтому тень лежит справа; контактное пятно + мягкое рассеяние */
+    /* тень: уложена на плоскость стола, повторяет квадратную форму кубика, смещена вправо (свет слева) */
     .shadow {
       position: absolute;
-      top: 52%;
-      left: 50%;
-      width: 180px;
-      height: 64px;
-      transform: translate(calc(-50% + 62px), 76px);
+      inset: 0;
+      border-radius: 20px;
+      transform: translateX(62px) translateY(58px) rotateX(90deg);
       background:
-        radial-gradient(ellipse 34% 42% at 44% 50%, rgba(18, 9, 2, 0.60) 0%, rgba(18, 9, 2, 0.30) 48%, transparent 74%),
-        radial-gradient(ellipse 58% 62% at 44% 50%, rgba(24, 12, 3, 0.28) 0%, transparent 78%);
-      border-radius: 50%;
-      filter: blur(3px);
-      z-index: 1;
+        radial-gradient(ellipse at 38% 50%, rgba(15, 8, 2, 0.66) 0%, rgba(15, 8, 2, 0.5) 55%, rgba(15, 8, 2, 0.3) 100%);
+      box-shadow: 0 0 18px 8px rgba(15, 8, 2, 0.22);
     }
 
     @keyframes hop {
@@ -189,14 +184,14 @@
 
     /* тень сжимается в полёте, растягивается при ударе о стол */
     @keyframes squash {
-      0%   { transform: translate(calc(-50% + 62px), 76px) scale(1); opacity: 0.95; }
-      15%  { transform: translate(calc(-50% + 66px), 76px) scale(0.55, 0.45); opacity: 0.35; }
-      36%  { transform: translate(calc(-50% + 62px), 76px) scale(1.05, 0.9); opacity: 0.8; }
-      38%  { transform: translate(calc(-50% + 62px), 76px) scale(1.2, 0.8); opacity: 1; }
-      58%  { transform: translate(calc(-50% + 65px), 76px) scale(0.8, 0.65); opacity: 0.55; }
-      78%  { transform: translate(calc(-50% + 62px), 76px) scale(1.1, 0.9); opacity: 0.95; }
-      90%  { transform: translate(calc(-50% + 63px), 76px) scale(0.95, 0.85); opacity: 0.8; }
-      100% { transform: translate(calc(-50% + 62px), 76px) scale(1); opacity: 0.95; }
+      0%   { transform: translateX(62px) translateY(58px) rotateX(90deg) scale(1); opacity: 0.95; }
+      15%  { transform: translateX(68px) translateY(58px) rotateX(90deg) scale(0.6); opacity: 0.35; }
+      36%  { transform: translateX(63px) translateY(58px) rotateX(90deg) scale(1.05); opacity: 0.8; }
+      38%  { transform: translateX(62px) translateY(58px) rotateX(90deg) scale(1.18); opacity: 1; }
+      58%  { transform: translateX(66px) translateY(58px) rotateX(90deg) scale(0.85); opacity: 0.55; }
+      78%  { transform: translateX(62px) translateY(58px) rotateX(90deg) scale(1.1); opacity: 0.95; }
+      90%  { transform: translateX(63px) translateY(58px) rotateX(90deg) scale(0.96); opacity: 0.8; }
+      100% { transform: translateX(62px) translateY(58px) rotateX(90deg) scale(1); opacity: 0.95; }
     }
 
     .result {
@@ -227,8 +222,8 @@
 <body>
   <div class="room" id="room">
     <div class="table"></div>
-    <div class="shadow" id="shadow"></div>
     <div class="scene">
+      <div class="shadow" id="shadow"></div>
       <div class="hop" id="hop">
         <div class="cube" id="cube">
           <div class="core">
